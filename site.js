@@ -1,8 +1,15 @@
 (function () {
   var titles = {
-    "#in": "Riken",
-    "#blog": "Blog",
-    "#projects": "Projects"
+    en: {
+      "#in": "Riken",
+      "#blog": "Blog",
+      "#projects": "Projects"
+    },
+    zh: {
+      "#in": "Riken",
+      "#blog": "博客",
+      "#projects": "项目"
+    }
   };
   var hello = document.querySelector(".hello");
   var cover = document.querySelector(".screen--cover");
@@ -13,15 +20,61 @@
   var autoEntered = false;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  function langCode() {
+    return document.documentElement.lang === "zh-Hans" ? "zh" : "en";
+  }
+
   function titleForHash() {
-    return Object.prototype.hasOwnProperty.call(titles, location.hash)
-      ? titles[location.hash]
+    var table = titles[langCode()];
+    return Object.prototype.hasOwnProperty.call(table, location.hash)
+      ? table[location.hash]
       : "Hello";
   }
 
   function syncTitle() {
+    var node = document.querySelector("title");
+    if (node && node.hasAttribute("data-title-en")) {
+      document.title = langCode() === "zh"
+        ? node.getAttribute("data-title-zh")
+        : node.getAttribute("data-title-en");
+      return;
+    }
     document.title = titleForHash();
   }
+
+  function applyLocale() {
+    var code = langCode();
+    document.querySelectorAll("[data-aria-en]").forEach(function (el) {
+      el.setAttribute(
+        "aria-label",
+        code === "zh" ? el.getAttribute("data-aria-zh") : el.getAttribute("data-aria-en")
+      );
+    });
+    document.querySelectorAll("meta[data-en]").forEach(function (el) {
+      el.setAttribute("content", code === "zh" ? el.getAttribute("data-zh") : el.getAttribute("data-en"));
+    });
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-set-lang") === code ? "true" : "false");
+    });
+    syncTitle();
+  }
+
+  function setLang(code) {
+    if (code !== "zh" && code !== "en") return;
+    try {
+      localStorage.setItem("riken-lang", code);
+    } catch (err) {}
+    document.documentElement.lang = code === "zh" ? "zh-Hans" : "en";
+    applyLocale();
+  }
+
+  document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+    btn.addEventListener("click", function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      setLang(btn.getAttribute("data-set-lang"));
+    });
+  });
 
   function onCover() {
     return !location.hash || location.hash === "#cover";
@@ -44,6 +97,7 @@
   function showWritten() {
     clearWriting();
     writing = false;
+    if (!hello) return;
     if (reduceMotion) {
       hello.classList.remove("is-writing");
       return;
@@ -65,6 +119,7 @@
   }
 
   function startWriting() {
+    if (!hello) return;
     var groups = [];
     strokes.forEach(function (path) {
       var name = path.getAttribute("data-group");
@@ -114,7 +169,7 @@
   }
 
   function beginEntrance() {
-    if (!onCover() || autoEntered) return;
+    if (!hello || !onCover() || autoEntered) return;
     if (reduceMotion) {
       writing = true;
       enterTimer = setTimeout(finishAndEnter, 140);
@@ -125,6 +180,7 @@
 
   if (cover && hello) {
     cover.addEventListener("click", function (event) {
+      if (event.target.closest(".lang-switch")) return;
       if (!writing) {
         autoEntered = true;
         return;
@@ -136,10 +192,10 @@
 
   window.addEventListener("hashchange", function () {
     syncTitle();
-    if (onCover() && autoEntered) showWritten();
+    if (hello && onCover() && autoEntered) showWritten();
   });
 
+  applyLocale();
   if (!onCover()) autoEntered = true;
-  syncTitle();
   beginEntrance();
 })();

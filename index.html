@@ -4,20 +4,46 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Hello</title>
-    <meta name="description" content="Huang Ruikang. Riken / Creator.">
+    <meta name="description" content="Huang Ruikang. Riken / Creator." data-en="Huang Ruikang. Riken / Creator." data-zh="黄睿慷。Riken / Creator.">
     <meta name="theme-color" content="#f7f4ee">
     <meta property="og:title" content="Hello — Riken">
-    <meta property="og:description" content="Huang Ruikang. Riken / Creator.">
+    <meta property="og:description" content="Huang Ruikang. Riken / Creator." data-en="Huang Ruikang. Riken / Creator." data-zh="黄睿慷。Riken / Creator.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://riken0321.github.io/">
+    <script>
+      (function () {
+        var lang = "en";
+        try {
+          var saved = localStorage.getItem("riken-lang");
+          if (saved === "zh" || saved === "en") lang = saved;
+          else if ((navigator.language || "").toLowerCase().indexOf("zh") === 0) lang = "zh";
+        } catch (err) {}
+        var zh = lang === "zh";
+        document.documentElement.lang = zh ? "zh-Hans" : "en";
+        var titles = zh
+          ? { "#in": "Riken", "#blog": "博客", "#projects": "项目" }
+          : { "#in": "Riken", "#blog": "Blog", "#projects": "Projects" };
+        var node = document.querySelector("title");
+        if (node && node.hasAttribute("data-title-en")) {
+          document.title = zh ? node.getAttribute("data-title-zh") : node.getAttribute("data-title-en");
+        } else if (Object.prototype.hasOwnProperty.call(titles, location.hash)) {
+          document.title = titles[location.hash];
+        }
+        document.querySelectorAll("meta[data-en]").forEach(function (el) {
+          el.setAttribute("content", zh ? el.getAttribute("data-zh") : el.getAttribute("data-en"));
+        });
+      })();
+    </script>
     <link rel="canonical" href="https://riken0321.github.io/">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/fonts/shantell-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/lxgw-wenkai-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/lxgw-wenkai-medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
     <main>
-      <section class="screen screen--projects" id="projects" tabindex="-1" aria-label="Projects">
+      <section class="screen screen--projects" id="projects" tabindex="-1" aria-label="Projects" data-aria-en="Projects" data-aria-zh="项目">
         <div class="sheet">
           <div class="back-bar">
             <a class="back" href="#in">
@@ -25,30 +51,30 @@
                 <path d="M17 5c-1.4 3.4-5 5.8-9.4 6.6 4.2.7 7.8 2.6 10 6.8"></path>
                 <path d="M8.4 12.1c7.2-.5 18.4-.3 28.2.7"></path>
               </svg>
-              back
+              <span class="t-en">back</span><span class="t-zh">返回</span>
             </a>
           </div>
           <div class="slide">
-            <h1>Projects</h1>
+            <h1><span class="t-en">Projects</span><span class="t-zh">项目</span></h1>
             <svg class="scribble" viewBox="0 0 168 18" aria-hidden="true" focusable="false">
               <path d="M4 11c14-6 26-7 38-2 14 6 24 5 36-2 14-7 26-5 42 1 12 4 22 3 40-1"></path>
             </svg>
             <ul class="works">
               <li class="work">
-                <a class="work-name ink-link" href="https://github.com/Riken0321/Magos">Magos</a>
-                <p class="work-note">A Flask server and a Blockly page for controlling a Magos robot over Bluetooth.</p>
+                <a class="work-name ink-link" href="https://github.com/Riken0321/Magos" translate="no">Magos</a>
+                <p class="work-note"><span class="t-en">A Flask server and a Blockly page for controlling a Magos robot over Bluetooth.</span><span class="t-zh">一个 Flask 服务器和一个 Blockly 页面，<span class="nobr">用来</span>通过蓝牙控制 Magos <span class="nobr">机器人</span>。</span></p>
               </li>
               <li class="work">
-                <a class="work-name ink-link" href="https://github.com/Riken0321/cue-margin">CueMargin</a>
-                <p class="work-note">A YouTube extension for bilingual subtitles and timestamped study notes.</p>
+                <a class="work-name ink-link" href="https://github.com/Riken0321/cue-margin" translate="no">CueMargin</a>
+                <p class="work-note"><span class="t-en">A YouTube extension for bilingual subtitles and timestamped study notes.</span><span class="t-zh">一个 YouTube 扩展，提供<span class="nobr">双语字幕</span>和带<span class="nobr">时间戳</span>的<span class="nobr">学习笔记</span>。</span></p>
               </li>
               <li class="work">
-                <a class="work-name ink-link" href="https://github.com/Riken0321/BirdSystem">BirdSystem</a>
-                <p class="work-note">Bird monitoring and recognition, with a Vue dashboard, a FastAPI backend, and an offline YOLOv8 training pipeline.</p>
+                <a class="work-name ink-link" href="https://github.com/Riken0321/BirdSystem" translate="no">BirdSystem</a>
+                <p class="work-note"><span class="t-en">Bird monitoring and recognition, with a Vue dashboard, a FastAPI backend, and an offline YOLOv8 training pipeline.</span><span class="t-zh">鸟类监测与识别，带有 Vue <span class="nobr">仪表盘</span>、FastAPI 后端，以及<span class="nobr">离线的</span> YOLOv8 <span class="nobr">训练流程</span>。</span></p>
               </li>
               <li class="work">
-                <a class="work-name ink-link" href="https://github.com/Riken0321/a-share-quant-strategy">A-share strategy</a>
-                <p class="work-note">A monthly A-share strategy that picks 10 from 20, with a frozen baseline, backtest evidence, and a reusable iteration entry.</p>
+                <a class="work-name ink-link" href="https://github.com/Riken0321/a-share-quant-strategy"><span class="t-en">A-share strategy</span><span class="t-zh">A股策略</span></a>
+                <p class="work-note"><span class="t-en">A monthly A-share strategy that picks 10 from 20, with a frozen baseline, backtest evidence, and a reusable iteration entry.</span><span class="t-zh">一套月度 A股策略：从 <span class="nobr">20 只</span>里<span class="nobr">选出</span> <span class="nobr">10 只</span>，带有冻结的基线、<span class="nobr">回测证据</span>，以及<span class="nobr">可复用</span>的<span class="nobr">迭代入口</span>。</span></p>
               </li>
             </ul>
           </div>
@@ -61,7 +87,7 @@
         </div>
       </section>
 
-      <section class="screen screen--blog" id="blog" tabindex="-1" aria-label="Blog">
+      <section class="screen screen--blog" id="blog" tabindex="-1" aria-label="Blog" data-aria-en="Blog" data-aria-zh="博客">
         <div class="sheet">
           <div class="back-bar">
             <a class="back" href="#in">
@@ -69,11 +95,11 @@
                 <path d="M17 5c-1.4 3.4-5 5.8-9.4 6.6 4.2.7 7.8 2.6 10 6.8"></path>
                 <path d="M8.4 12.1c7.2-.5 18.4-.3 28.2.7"></path>
               </svg>
-              back
+              <span class="t-en">back</span><span class="t-zh">返回</span>
             </a>
           </div>
           <div class="slide">
-            <h1>Blog</h1>
+            <h1><span class="t-en">Blog</span><span class="t-zh">博客</span></h1>
             <svg class="scribble" viewBox="0 0 168 18" aria-hidden="true" focusable="false">
               <path d="M4 11c14-6 26-7 38-2 14 6 24 5 36-2 14-7 26-5 42 1 12 4 22 3 40-1"></path>
             </svg>
@@ -86,7 +112,7 @@
               </li>
             -->
             <ul class="notes"></ul>
-            <p class="empty-note">No notes yet.</p>
+            <p class="empty-note"><span class="t-en">No notes yet.</span><span class="t-zh">还没有笔记。</span></p>
           </div>
         </div>
         <svg class="doodle doodle--book" viewBox="0 0 128 104" aria-hidden="true" focusable="false">
@@ -106,33 +132,33 @@
                 <path d="M17 5c-1.4 3.4-5 5.8-9.4 6.6 4.2.7 7.8 2.6 10 6.8"></path>
                 <path d="M8.4 12.1c7.2-.5 18.4-.3 28.2.7"></path>
               </svg>
-              back
+              <span class="t-en">back</span><span class="t-zh">返回</span>
             </a>
           </div>
           <div class="slide">
-            <h1 id="name">Riken</h1>
-            <p class="aka">Creator</p>
+            <h1 id="name" translate="no">Riken</h1>
+            <p class="aka" translate="no">Creator</p>
             <svg class="scribble" viewBox="0 0 168 18" aria-hidden="true" focusable="false">
               <path d="M4 11c14-6 26-7 38-2 14 6 24 5 36-2 14-7 26-5 42 1 12 4 22 3 40-1"></path>
             </svg>
-            <p class="quiet">Huang Ruikang</p>
+            <p class="quiet"><span class="t-en">Huang Ruikang</span><span class="t-zh">黄睿慷</span></p>
             <!-- 座右铭写在 .motto-text 里。现在故意留空，不要写占位句子，也不要加空格。写上文字后，空引号会消失。 -->
             <p class="motto">
-              <span class="motto-label">Motto</span>
+              <span class="motto-label"><span class="t-en">Motto</span><span class="t-zh">座右铭</span></span>
               <span class="motto-text"></span>
             </p>
             <p class="quiet">
-              <a class="github" href="https://github.com/Riken0321">github.com/Riken0321</a>
+              <a class="github" href="https://github.com/Riken0321" translate="no">github.com/Riken0321</a>
             </p>
-            <nav class="paths" aria-label="Blog and Projects">
-              <a class="path ink-link" href="#blog">Blog</a>
-              <a class="path ink-link" href="#projects">Projects</a>
+            <nav class="paths" aria-label="Blog and Projects" data-aria-en="Blog and Projects" data-aria-zh="博客和项目">
+              <a class="path ink-link" href="#blog"><span class="t-en">Blog</span><span class="t-zh">博客</span></a>
+              <a class="path ink-link" href="#projects"><span class="t-en">Projects</span><span class="t-zh">项目</span></a>
             </nav>
           </div>
         </div>
       </section>
 
-      <section class="screen screen--cover" aria-label="Cover">
+      <section class="screen screen--cover" aria-label="Cover" data-aria-en="Cover" data-aria-zh="封面">
         <div class="paren paren--open" aria-hidden="true">(</div>
         <div class="paren paren--close" aria-hidden="true">)</div>
         <svg class="doodle doodle--sun" viewBox="0 0 128 128" aria-hidden="true" focusable="false">
@@ -150,8 +176,8 @@
           <path class="sun-stroke sun-ray" d="M84 104c3 5 3 9 1 13"></path>
         </svg>
         <div class="cover-align">
-          <a class="hello" id="cover" href="#in" aria-label="Hello, enter">
-          <span class="hello-word">Hello</span>
+          <a class="hello" id="cover" href="#in" aria-label="Hello, enter" data-aria-en="Hello, enter" data-aria-zh="Hello，进入">
+          <span class="hello-word" translate="no">Hello</span>
           <svg class="hello-draw" viewBox="0 40 2560 810" aria-hidden="true" focusable="false">
             <defs>
               <clipPath id="hello-clip" clipPathUnits="userSpaceOnUse">
@@ -174,6 +200,13 @@
         </div>
       </section>
     </main>
+    <!-- 右上角切换中文 / English。选择记在本地；第一次打开跟着浏览器语言。不要改 Riken、Creator 和封面上的 Hello。 -->
+    <div class="lang-switch" role="group" aria-label="Language" data-aria-en="Language" data-aria-zh="语言">
+      <button type="button" class="lang-option" data-set-lang="zh" lang="zh-Hans" aria-pressed="false">中文</button>
+      <button type="button" class="lang-option" data-set-lang="en" lang="en" aria-pressed="true" aria-label="English">
+        <span class="lang-long">English</span><span class="lang-short">EN</span>
+      </button>
+    </div>
     <script src="site.js"></script>
   </body>
 </html>
