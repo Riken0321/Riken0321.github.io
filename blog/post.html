@@ -3,17 +3,43 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Post layout</title>
-    <meta name="description" content="Blank layout for a future note. Not a published post.">
+    <title data-title-en="Post layout" data-title-zh="文章版式">Post layout</title>
+    <meta name="description" content="Blank layout for a future note. Not a published post." data-en="Blank layout for a future note. Not a published post." data-zh="给以后的笔记用的空白版式。不是已发布的文章。">
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#f7f4ee">
+    <script>
+      (function () {
+        var lang = "en";
+        try {
+          var saved = localStorage.getItem("riken-lang");
+          if (saved === "zh" || saved === "en") lang = saved;
+          else if ((navigator.language || "").toLowerCase().indexOf("zh") === 0) lang = "zh";
+        } catch (err) {}
+        var zh = lang === "zh";
+        document.documentElement.lang = zh ? "zh-Hans" : "en";
+        var titles = zh
+          ? { "#in": "Riken", "#blog": "博客", "#projects": "项目" }
+          : { "#in": "Riken", "#blog": "Blog", "#projects": "Projects" };
+        var node = document.querySelector("title");
+        if (node && node.hasAttribute("data-title-en")) {
+          document.title = zh ? node.getAttribute("data-title-zh") : node.getAttribute("data-title-en");
+        } else if (Object.prototype.hasOwnProperty.call(titles, location.hash)) {
+          document.title = titles[location.hash];
+        }
+        document.querySelectorAll("meta[data-en]").forEach(function (el) {
+          el.setAttribute("content", zh ? el.getAttribute("data-zh") : el.getAttribute("data-en"));
+        });
+      })();
+    </script>
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="preload" href="../assets/fonts/shantell-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/lxgw-wenkai-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/lxgw-wenkai-medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../styles.css">
   </head>
   <body class="page-note">
     <main>
-      <section class="screen" aria-label="Post layout">
+      <section class="screen" aria-label="Post layout" data-aria-en="Post layout" data-aria-zh="文章版式">
         <div class="sheet">
           <div class="back-bar">
             <a class="back" href="../#blog">
@@ -21,16 +47,16 @@
                 <path d="M17 5c-1.4 3.4-5 5.8-9.4 6.6 4.2.7 7.8 2.6 10 6.8"></path>
                 <path d="M8.4 12.1c7.2-.5 18.4-.3 28.2.7"></path>
               </svg>
-              back
+              <span class="t-en">back</span><span class="t-zh">返回</span>
             </a>
           </div>
           <div class="slide">
-            <h1>Post layout</h1>
-            <p class="aka">Not published</p>
+            <h1><span class="t-en">Post layout</span><span class="t-zh">文章版式</span></h1>
+            <p class="aka"><span class="t-en">Not published</span><span class="t-zh">尚未发布</span></p>
             <svg class="scribble" viewBox="0 0 168 18" aria-hidden="true" focusable="false">
               <path d="M4 11c14-6 26-7 38-2 14 6 24 5 36-2 14-7 26-5 42 1 12 4 22 3 40-1"></path>
             </svg>
-            <p class="quiet layout-help">Duplicate this file into blog/. Put the real title on the h1, a real date on the time element, and the writing in the body. Then add the link on the Blog screen.</p>
+            <p class="quiet layout-help"><span class="t-en">Duplicate this file into blog/. Put the real title on the h1, a real date on the time element, and the writing in the body. Then add the link on the Blog screen.</span><span class="t-zh">把这个文件复制到 blog/。在 h1 <span class="nobr">写上</span>真实标题，在 time <span class="nobr">写上</span>真实日期，在正文里<span class="nobr">写下</span>内容。然后把链接加到博客<span class="nobr">那一屏</span>。</span></p>
             <!--
               复制本文件后，用下面的结构替换上面的说明。日期必须是这篇笔记真实写完的日子。
               <article class="post">
@@ -45,5 +71,12 @@
         </div>
       </section>
     </main>
+    <div class="lang-switch" role="group" aria-label="Language" data-aria-en="Language" data-aria-zh="语言">
+      <button type="button" class="lang-option" data-set-lang="zh" lang="zh-Hans" aria-pressed="false">中文</button>
+      <button type="button" class="lang-option" data-set-lang="en" lang="en" aria-pressed="true" aria-label="English">
+        <span class="lang-long">English</span><span class="lang-short">EN</span>
+      </button>
+    </div>
+    <script src="../site.js"></script>
   </body>
 </html>

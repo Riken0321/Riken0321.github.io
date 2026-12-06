@@ -1,5 +1,7 @@
 /* Shantell Sans © 2022 The Shantell Sans Project Authors. SIL Open Font License.
-   Latin instance (a little bounce, a little informality). See assets/fonts/OFL.txt. */
+   Latin instance (a little bounce, a little informality). See assets/fonts/OFL.txt.
+   LXGW WenKai © 2021-2026 LXGW, also Klee. SIL OFL. GB2312 subset for Chinese.
+   See assets/fonts/OFL-LxgwWenKai.txt. */
 
 @font-face {
   font-family: "Shantell Sans";
@@ -8,6 +10,24 @@
   font-display: swap;
   src: url("assets/fonts/shantell-sans-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-style: normal;
+  font-weight: 400 599;
+  font-display: swap;
+  src: url("assets/fonts/lxgw-wenkai-regular.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+00B7, U+2014, U+2018-201D, U+2026, U+2E80-2FFF, U+3000-303F, U+31C0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE6F, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url("assets/fonts/lxgw-wenkai-medium.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+00B7, U+2014, U+2018-201D, U+2026, U+2E80-2FFF, U+3000-303F, U+31C0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE6F, U+FF00-FFEF;
 }
 
 :root {
@@ -40,7 +60,7 @@ body {
   min-height: 100dvh;
   background: var(--paper);
   color: var(--ink);
-  font-family: "Shantell Sans", "Segoe Print", cursive;
+  font-family: "Shantell Sans", "LXGW WenKai", "Segoe Print", cursive;
   font-weight: 560;
   line-height: 1.15;
   text-rendering: optimizeLegibility;
@@ -184,7 +204,8 @@ body:has(#projects:target) .screen--projects .sheet {
 }
 
 .hello::after,
-.back::after {
+.back::after,
+.lang-option::after {
   content: "";
   position: absolute;
   left: 0.06em;
@@ -205,7 +226,11 @@ body:has(#projects:target) .screen--projects .sheet {
 .hello:hover::after,
 .hello:focus-visible::after,
 .back:hover::after,
-.back:focus-visible::after {
+.back:focus-visible::after,
+.lang-option:hover::after,
+.lang-option:focus-visible::after,
+html:not([lang="zh-Hans"]) .lang-option[data-set-lang="en"]::after,
+html[lang="zh-Hans"] .lang-option[data-set-lang="zh"]::after {
   opacity: 1;
   transform: scaleX(1);
 }
@@ -214,6 +239,7 @@ body:has(#projects:target) .screen--projects .sheet {
 .back:focus,
 .github:focus,
 .ink-link:focus,
+.lang-option:focus,
 h1:focus,
 .screen:focus {
   outline: none;
@@ -362,6 +388,72 @@ h1:focus,
   stroke-width: 2.3;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.lang-switch {
+  position: fixed;
+  z-index: 3;
+  top: max(0.55rem, env(safe-area-inset-top));
+  right: max(calc(var(--inset) - 0.4rem), env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  gap: 0.05rem;
+}
+
+.lang-option {
+  position: relative;
+  appearance: none;
+  margin: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: clamp(1.05rem, 2vw, 1.28rem);
+  font-weight: 650;
+  line-height: 1.2;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.35rem 0.42rem 0.55rem;
+  cursor: pointer;
+  opacity: 0.4;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.lang-option[data-set-lang="zh"] {
+  transform: rotate(-2deg);
+}
+
+.lang-option[data-set-lang="en"] {
+  transform: rotate(1.6deg);
+}
+
+html:not([lang="zh-Hans"]) .lang-option[data-set-lang="en"],
+html[lang="zh-Hans"] .lang-option[data-set-lang="zh"] {
+  opacity: 1;
+}
+
+.lang-short {
+  display: none;
+}
+
+/* 不让一个词，或者数字和量词，被拆到两行。 */
+.nobr {
+  white-space: nowrap;
+}
+
+.t-zh {
+  display: none;
+  font-family: "LXGW WenKai", "Shantell Sans", cursive;
+}
+
+html[lang="zh-Hans"] .t-en {
+  display: none;
+}
+
+html[lang="zh-Hans"] .t-zh {
+  display: inline;
 }
 
 .slide {
@@ -745,7 +837,8 @@ body.page-note .sheet {
   body:has(#blog:target) .screen--blog .sheet,
   body:has(#projects:target) .screen--projects .sheet,
   .hello::after,
-  .back::after {
+  .back::after,
+  .lang-option::after {
     transition: none;
   }
 
@@ -825,5 +918,66 @@ body.page-note .sheet {
   .doodle--book,
   .doodle--pencil {
     position: absolute;
+  }
+
+  .lang-switch {
+    display: none;
+  }
+}
+
+html[lang="zh-Hans"] .screen--blog .slide h1,
+html[lang="zh-Hans"] .screen--projects .slide h1,
+html[lang="zh-Hans"] body.page-note .slide h1 {
+  font-size: clamp(3.05rem, 9.4vw, 5.35rem);
+  line-height: 1.2;
+  letter-spacing: 0.045em;
+}
+
+html[lang="zh-Hans"] body.page-note .aka {
+  font-size: clamp(1.65rem, 3.8vw, 2.45rem);
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+}
+
+html[lang="zh-Hans"] .motto-label,
+html[lang="zh-Hans"] .path,
+html[lang="zh-Hans"] .empty-note,
+html[lang="zh-Hans"] .back {
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+}
+
+html[lang="zh-Hans"] .quiet {
+  line-height: 1.45;
+}
+
+html[lang="zh-Hans"] .work-note,
+html[lang="zh-Hans"] .layout-help {
+  line-height: 1.75;
+}
+
+html[lang="zh-Hans"] .motto-text:empty::before {
+  content: "\300C";
+}
+
+html[lang="zh-Hans"] .motto-text:empty::after {
+  content: "\300D";
+}
+
+@media (max-width: 420px) {
+  .lang-long {
+    display: none;
+  }
+
+  .lang-short {
+    display: inline;
+  }
+}
+
+@media (max-height: 560px) {
+  html[lang="zh-Hans"] .screen--blog .slide h1,
+  html[lang="zh-Hans"] .screen--projects .slide h1,
+  html[lang="zh-Hans"] body.page-note .slide h1 {
+    font-size: clamp(2.3rem, 12vh, 3.6rem);
   }
 }
