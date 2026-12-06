@@ -17,25 +17,117 @@
   </head>
   <body>
     <main>
-      <section class="screen screen--inside">
-        <div class="inside-content">
-          <a class="back" href="#cover">
-            <svg class="back-arrow" viewBox="0 0 44 26" aria-hidden="true" focusable="false">
-              <path d="M17 5c-1.4 3.4-5 5.8-9.4 6.6 4.2.7 7.8 2.6 10 6.8"></path>
-              <path d="M8.4 12.1c7.2-.5 18.4-.3 28.2.7"></path>
-            </svg>
-            back
-          </a>
+      <section class="screen screen--projects" id="projects" tabindex="-1" aria-label="Projects">
+        <div class="sheet">
+          <div class="back-bar">
+            <a class="back" href="#in">
+              <svg class="back-arrow" viewBox="0 0 44 26" aria-hidden="true" focusable="false">
+                <path d="M17 5c-1.4 3.4-5 5.8-9.4 6.6 4.2.7 7.8 2.6 10 6.8"></path>
+                <path d="M8.4 12.1c7.2-.5 18.4-.3 28.2.7"></path>
+              </svg>
+              back
+            </a>
+          </div>
           <div class="slide">
-            <h1 id="in" tabindex="-1">Riken</h1>
+            <h1>Projects</h1>
+            <svg class="scribble" viewBox="0 0 168 18" aria-hidden="true" focusable="false">
+              <path d="M4 11c14-6 26-7 38-2 14 6 24 5 36-2 14-7 26-5 42 1 12 4 22 3 40-1"></path>
+            </svg>
+            <ul class="works">
+              <li class="work">
+                <a class="work-name ink-link" href="https://github.com/Riken0321/Magos">Magos</a>
+                <p class="work-note">A Flask server and a Blockly page for controlling a Magos robot over Bluetooth.</p>
+              </li>
+              <li class="work">
+                <a class="work-name ink-link" href="https://github.com/Riken0321/cue-margin">CueMargin</a>
+                <p class="work-note">A YouTube extension for bilingual subtitles and timestamped study notes.</p>
+              </li>
+              <li class="work">
+                <a class="work-name ink-link" href="https://github.com/Riken0321/BirdSystem">BirdSystem</a>
+                <p class="work-note">Bird monitoring and recognition, with a Vue dashboard, a FastAPI backend, and an offline YOLOv8 training pipeline.</p>
+              </li>
+              <li class="work">
+                <a class="work-name ink-link" href="https://github.com/Riken0321/a-share-quant-strategy">A-share strategy</a>
+                <p class="work-note">A monthly A-share strategy that picks 10 from 20, with a frozen baseline, backtest evidence, and a reusable iteration entry.</p>
+              </li>
+            </ul>
+          </div>
+          <svg class="doodle doodle--pencil" viewBox="0 0 148 56" aria-hidden="true" focusable="false">
+          <path class="pencil-fill" d="M16 34c24-9 52-12 86-7l28 5-9 12-27-3c-30-2-56 3-82 9z"></path>
+          <path class="pencil-stroke" d="M16 34c24-9 52-12 86-7l28 5-9 12-27-3c-30-2-56 3-82 9z"></path>
+          <path class="pencil-stroke" d="M102 27l20 5-7 11"></path>
+          <path class="pencil-tip" d="M122 32l8-2-2 8"></path>
+        </svg>
+        </div>
+      </section>
+
+      <section class="screen screen--blog" id="blog" tabindex="-1" aria-label="Blog">
+        <div class="sheet">
+          <div class="back-bar">
+            <a class="back" href="#in">
+              <svg class="back-arrow" viewBox="0 0 44 26" aria-hidden="true" focusable="false">
+                <path d="M17 5c-1.4 3.4-5 5.8-9.4 6.6 4.2.7 7.8 2.6 10 6.8"></path>
+                <path d="M8.4 12.1c7.2-.5 18.4-.3 28.2.7"></path>
+              </svg>
+              back
+            </a>
+          </div>
+          <div class="slide">
+            <h1>Blog</h1>
+            <svg class="scribble" viewBox="0 0 168 18" aria-hidden="true" focusable="false">
+              <path d="M4 11c14-6 26-7 38-2 14 6 24 5 36-2 14-7 26-5 42 1 12 4 22 3 40-1"></path>
+            </svg>
+            <!--
+              新笔记：复制 blog/post.html，写上真实标题、真实日期和正文，再把下面这块放进 ul。
+              没有文章时不要填假标题或假日期。列表里一旦有 li，空状态会自己隐藏。
+              <li class="note">
+                <a class="note-title ink-link" href="blog/your-note.html">Title</a>
+                <time class="note-date" datetime="YYYY-MM-DD">Month D, YYYY</time>
+              </li>
+            -->
+            <ul class="notes"></ul>
+            <p class="empty-note">No notes yet.</p>
+          </div>
+        </div>
+        <svg class="doodle doodle--book" viewBox="0 0 128 104" aria-hidden="true" focusable="false">
+          <path class="book-fill" d="M16 28c16-7 28-7 48 1 18-8 32-8 48-1v54c-16-7-30-6-48 2-20-8-32-8-48-1z"></path>
+          <path class="book-stroke" d="M16 28c16-7 28-7 48 1 18-8 32-8 48-1v54c-16-7-30-6-48 2-20-8-32-8-48-1z"></path>
+          <path class="book-stroke" d="M64 30c1 16 0 34 1 52"></path>
+          <path class="book-hatch" d="M28 42c10-2 18-1 26 2"></path>
+          <path class="book-hatch" d="M78 40c10-2 18-1 24 2"></path>
+        </svg>
+      </section>
+
+      <section class="screen screen--inside" id="in" tabindex="-1" aria-labelledby="name">
+        <div class="inside-content">
+          <div class="back-bar">
+            <a class="back" href="#cover">
+              <svg class="back-arrow" viewBox="0 0 44 26" aria-hidden="true" focusable="false">
+                <path d="M17 5c-1.4 3.4-5 5.8-9.4 6.6 4.2.7 7.8 2.6 10 6.8"></path>
+                <path d="M8.4 12.1c7.2-.5 18.4-.3 28.2.7"></path>
+              </svg>
+              back
+            </a>
+          </div>
+          <div class="slide">
+            <h1 id="name">Riken</h1>
             <p class="aka">Creator</p>
             <svg class="scribble" viewBox="0 0 168 18" aria-hidden="true" focusable="false">
               <path d="M4 11c14-6 26-7 38-2 14 6 24 5 36-2 14-7 26-5 42 1 12 4 22 3 40-1"></path>
             </svg>
             <p class="quiet">Huang Ruikang</p>
+            <!-- 座右铭写在 .motto-text 里。现在故意留空，不要写占位句子，也不要加空格。写上文字后，空引号会消失。 -->
+            <p class="motto">
+              <span class="motto-label">Motto</span>
+              <span class="motto-text"></span>
+            </p>
             <p class="quiet">
               <a class="github" href="https://github.com/Riken0321">github.com/Riken0321</a>
             </p>
+            <nav class="paths" aria-label="Blog and Projects">
+              <a class="path ink-link" href="#blog">Blog</a>
+              <a class="path ink-link" href="#projects">Projects</a>
+            </nav>
           </div>
         </div>
       </section>

@@ -1,6 +1,14 @@
 (function () {
+  var titles = {
+    "#in": "Riken",
+    "#blog": "Blog",
+    "#projects": "Projects"
+  };
+
   function titleForHash() {
-    return location.hash === "#in" ? "Riken" : "Hello";
+    return Object.prototype.hasOwnProperty.call(titles, location.hash)
+      ? titles[location.hash]
+      : "Hello";
   }
 
   function syncTitle() {
