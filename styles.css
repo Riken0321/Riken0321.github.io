@@ -223,6 +223,41 @@ h1:focus,
   transform: rotate(-1.6deg) translateY(2px);
 }
 
+.hello-draw {
+  display: none;
+  width: 2.56em;
+  height: auto;
+  overflow: visible;
+}
+
+.hello.is-writing .hello-word {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hello.is-writing .hello-draw {
+  display: block;
+}
+
+.hello-pen {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hello-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
 .paren {
   position: absolute;
   z-index: 0;
@@ -732,9 +767,35 @@ body.page-note .sheet {
     visibility: visible;
     transform: none;
   }
+
+  .hello.is-writing .hello-word {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+  }
+
+  .hello.is-writing .hello-draw {
+    display: none;
+  }
 }
 
 @media print {
+  .hello.is-writing .hello-word {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+  }
+
+  .hello-draw {
+    display: none;
+  }
+
   html,
   body {
     height: auto;

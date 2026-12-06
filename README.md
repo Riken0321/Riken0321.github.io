@@ -1,6 +1,6 @@
 # Riken0321.github.io
 
-黄瑞康的个人页。手写的纸面：封面是 Hello，翻开是名字，从名字可以再翻到 Blog 和 Projects。
+黄瑞康的个人页。手写的纸面：封面的 Hello 会像用笔写出来，写完自己翻开；也可以点一下提前翻开。翻开后是名字，从名字可以再翻到 Blog 和 Projects。
 
 - 作者：Huang Ruikang（Riken / Creator）
 - 页面：https://riken0321.github.io
